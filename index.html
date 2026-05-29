@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>NARHKE – Cosmic Platform Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="screen-loading" class="screen active">
+    <canvas id="loadingCanvas" class="loading-canvas"></canvas>
+    <div class="loading-content">
+
+      <!-- Floating forest particles (CSS-animated) -->
+      <div class="loading-particles">
+        <span class="lp lp1">✦</span>
+        <span class="lp lp2">◆</span>
+        <span class="lp lp3">✦</span>
+        <span class="lp lp4">◆</span>
+        <span class="lp lp5">✦</span>
+        <span class="lp lp6">◆</span>
+        <span class="lp lp7">✦</span>
+        <span class="lp lp8">◆</span>
+      </div>
+
+      <!-- Game branding -->
+      <div class="loading-brand">
+        <p class="loading-game-name">NARHKE</p>
+        <p class="loading-game-sub">✦ COSMIC PLATFORM ADVENTURE ✦</p>
+      </div>
+
+      <!-- Main title -->
+      <div class="loading-title-wrap">
+        <div class="loading-title-deco">— ✦ —</div>
+        <h1 class="loading-title">Tugas Game</h1>
+        <h2 class="loading-author">Ridwan Taufik</h2>
+        <div class="loading-title-deco">— ✦ —</div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="loading-bar-wrap">
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loading-bar-fill"></div>
+          <div class="loading-bar-glow" id="loading-bar-glow"></div>
+          <div class="loading-bar-shine"></div>
+        </div>
+        <div class="loading-bar-markers">
+          <span class="lbm">0%</span>
+          <span class="lbm">25%</span>
+          <span class="lbm">50%</span>
+          <span class="lbm">75%</span>
+          <span class="lbm">100%</span>
+        </div>
+      </div>
+
+      <!-- Percentage text -->
+      <p class="loading-pct" id="loading-pct">Loading... 0%</p>
+
+      <!-- Status messages -->
+      <p class="loading-status" id="loading-status">Initializing forest engine...</p>
+
+    </div>
+  </div>
+
+  <!-- ===== MAIN MENU ===== -->
+  <div id="screen-menu" class="screen">
+    <canvas id="menuCanvas" class="menu-canvas"></canvas>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-stars-row"><span>✦</span><span>✦</span><span>✦</span></div>
+        <h1 class="logo-title">NARHKE</h1>
+        <p class="logo-sub">✦ COSMIC PLATFORM ADVENTURE ✦</p>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn-menu" id="btn-start"><span class="btn-icon">▶</span> START GAME</button>
+        <button class="btn-menu" id="btn-settings"><span class="btn-icon">⚙</span> SETTINGS</button>
+        <button class="btn-menu" id="btn-howto"><span class="btn-icon">?</span> HOW TO PLAY</button>
+        <button class="btn-menu btn-exit" id="btn-exit"><span class="btn-icon">✕</span> EXIT</button>
+      </div>
+      <p class="menu-hint">COLLECT COINS · DEFEAT ENEMIES · REACH THE PORTAL</p>
+    </div>
+  </div>
+
+  <!-- ===== SETTINGS ===== -->
+  <div id="screen-settings" class="screen">
+    <canvas id="menuCanvas2" class="menu-canvas"></canvas>
+    <div class="settings-panel">
+      <h2 class="panel-title">⚙ SETTINGS</h2>
+      <div class="setting-row">
+        <label>Master Volume</label>
+        <input type="range" id="vol-master" min="0" max="100" value="70" />
+        <span id="vol-master-val">70</span>
+      </div>
+      <div class="setting-row">
+        <label>Music Volume</label>
+        <input type="range" id="vol-music" min="0" max="100" value="60" />
+        <span id="vol-music-val">60</span>
+      </div>
+      <div class="setting-row">
+        <label>SFX Volume</label>
+        <input type="range" id="vol-sfx" min="0" max="100" value="80" />
+        <span id="vol-sfx-val">80</span>
+      </div>
+      <div class="setting-row">
+        <label>Fullscreen</label>
+        <button class="btn-toggle" id="btn-fullscreen">OFF</button>
+      </div>
+      <div class="setting-row">
+        <label>Mobile Controls</label>
+        <button class="btn-toggle" id="btn-mobileCtrl">AUTO</button>
+      </div>
+      <div class="setting-row">
+        <label>Graphics Quality</label>
+        <select id="sel-quality">
+          <option value="high">HIGH</option>
+          <option value="medium" selected>MEDIUM</option>
+          <option value="low">LOW</option>
+        </select>
+      </div>
+      <button class="btn-menu btn-secondary" id="btn-settings-back">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ===== HOW TO PLAY ===== -->
+  <div id="screen-howto" class="screen">
+    <canvas id="menuCanvas3" class="menu-canvas"></canvas>
+    <div class="settings-panel howto-panel">
+      <h2 class="panel-title">✦ HOW TO PLAY ✦</h2>
+      <div class="howto-grid">
+        <div class="howto-item"><span class="howto-key">← / A</span><span>Move Left</span></div>
+        <div class="howto-item"><span class="howto-key">→ / D</span><span>Move Right</span></div>
+        <div class="howto-item"><span class="howto-key">↑ / W / SPACE</span><span>Jump + Double Jump</span></div>
+        <div class="howto-item"><span class="howto-key">🪙 COIN</span><span>+100 pts · Hidden = +300</span></div>
+        <div class="howto-item"><span class="howto-key">🍄 MUSHROOM</span><span>Avoid! Lose a heart</span></div>
+        <div class="howto-item"><span class="howto-key">👾 ENEMY</span><span>Stomp head to defeat (+200)</span></div>
+        <div class="howto-item"><span class="howto-key">⚡ SPIKE</span><span>Instant KO → respawn at checkpoint</span></div>
+        <div class="howto-item"><span class="howto-key">🟠 MOVING PLAT</span><span>Jump on glowing orange platforms</span></div>
+        <div class="howto-item howto-full"><span class="howto-key">🚩 CHECKPOINT</span><span>Touch the flag to save your position (+50 pts). Respawn here after spikes or falling into a pit.</span></div>
+        <div class="howto-item howto-full"><span class="howto-key">🌀 PORTAL</span><span>Reach it to clear the level and advance!</span></div>
+        <div class="howto-item howto-full ai-box">
+          <span class="howto-key">🤖 AI ENEMY FSM STATES</span>
+          <span>IDLE → PATROL → DETECT → CHASE → ATTACK → RETURN → DEAD</span>
+          <span class="ai-hint">Colored dot above enemy = current AI state · Enemies get faster each level</span>
+        </div>
+        <div class="howto-item howto-full secret-box">
+          <span class="howto-key">🔵 HIDDEN AREA</span>
+          <span>Near the end of each level, look for faint glowing cyan spots — those are secret coins worth 3x! Walk close to reveal them.</span>
+        </div>
+      </div>
+      <button class="btn-menu btn-secondary" id="btn-howto-back">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="screen-game" class="screen">
+    <div id="hud">
+      <div class="hud-left">
+        <span id="hud-level">Level 1-1</span>
+        <div id="hud-hearts"></div>
+      </div>
+      <div class="hud-center">
+        <span id="hud-score-label">SCORE</span>
+        <span id="hud-score">0</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-coins-label">🪙 COINS</span>
+        <span id="hud-coins">0</span>
+      </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div id="mobile-controls">
+      <div id="dpad">
+        <button class="dpad-btn" id="btn-left">◀</button>
+        <button class="dpad-btn" id="btn-right">▶</button>
+      </div>
+      <button class="action-btn" id="btn-jump">▲<br><small>JUMP</small></button>
+    </div>
+    <button id="btn-pause">⏸</button>
+  </div>
+
+  <!-- ===== PAUSE ===== -->
+  <div id="screen-pause" class="screen overlay-screen">
+    <div class="overlay-panel">
+      <div class="panel-deco">✦ ✦ ✦</div>
+      <h2 class="panel-title">⏸ PAUSED</h2>
+      <button class="btn-menu" id="btn-resume">▶ RESUME</button>
+      <button class="btn-menu" id="btn-restart">↺ RESTART</button>
+      <button class="btn-menu btn-secondary" id="btn-pause-menu">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER ===== -->
+  <div id="screen-gameover" class="screen overlay-screen">
+    <div class="overlay-panel">
+      <div class="panel-deco danger-deco">✦ ✦ ✦</div>
+      <h2 class="panel-title gameover-title">GAME OVER</h2>
+      <p id="go-score" class="result-text">Score: 0</p>
+      <button class="btn-menu btn-danger" id="btn-go-restart">↺ TRY AGAIN</button>
+      <button class="btn-menu btn-secondary" id="btn-go-menu">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ===== LEVEL COMPLETE ===== -->
+  <div id="screen-levelcomplete" class="screen overlay-screen">
+    <div class="overlay-panel">
+      <div class="panel-deco gold-deco">★ ★ ★</div>
+      <h2 class="panel-title levelcomplete-title">LEVEL CLEAR!</h2>
+      <p id="lc-score" class="result-text">Score: 0</p>
+      <p id="lc-coins" class="result-text">Coins: 0</p>
+      <button class="btn-menu" id="btn-lc-next">▶ NEXT LEVEL</button>
+      <button class="btn-menu btn-secondary" id="btn-lc-menu">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
